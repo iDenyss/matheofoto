@@ -134,3 +134,50 @@ input,select,textarea{border:1.5px solid var(--beige);border-radius:12px;padding
   .lb .stage{padding:56px 8px 8px}.lb .nav{width:40px;height:40px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card img{opacity:1}}
+
+/* ===== Optimización para teléfonos ===== */
+html{-webkit-text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
+.btn,.chip,.side button,.side a{min-height:44px}
+input,select,textarea{font-size:16px}
+.lb{height:100dvh}
+.modal .panel{max-height:90dvh;overflow:auto}
+@media (hover:none){.card:hover{transform:none;box-shadow:var(--sombra)}.card .cap{display:none}}
+
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  section{padding:44px 0}
+  .hero{padding:78px 0 70px}
+  .arch{width:min(240px,64vw);margin-bottom:22px}
+  .hero h1{font-size:clamp(1.8rem,9vw,2.4rem)}
+  .hero p.w{font-size:1.1rem;margin-bottom:22px}
+  .hero .acts{flex-direction:column;align-items:stretch;max-width:320px;margin:0 auto}
+  .hero .acts .btn{justify-content:center}
+  .nac{grid-template-columns:1fr 1fr;gap:12px}
+  .dato{padding:16px}.dato b{font-size:1.15rem}
+
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 18px;padding:0 16px 6px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{white-space:nowrap;flex:none}
+  .masonry{columns:2;column-gap:10px}
+  .card{margin-bottom:10px;border-radius:16px}
+  .albums{grid-template-columns:1fr 1fr;gap:12px}
+  .bar .btn{width:100%;justify-content:center}
+  footer{padding:44px 20px calc(32px + env(safe-area-inset-bottom))}
+
+  .lb .stage{padding:52px 6px 6px}
+  .lb .info{flex-direction:column;align-items:stretch;text-align:center}
+  .lb .info .acts{justify-content:center}
+  .lb .info .acts .btn{flex:1;justify-content:center}
+
+  .side{position:sticky;top:0;z-index:20;flex-wrap:nowrap;overflow-x:auto;gap:4px;padding:10px 12px}
+  .side h3{display:none}
+  .side button,.side a{white-space:nowrap;flex:none}
+  .main{padding:16px 14px 40px}
+  .panel{padding:20px}
+  .agrid{grid-template-columns:1fr 1fr;gap:10px}
+  .drop{padding:26px 14px}
+  .row .btn{flex:1}
+  .modal{align-items:end;padding:0}
+  .modal .panel{border-radius:22px 22px 0 0;width:100%;max-height:92dvh}
+}

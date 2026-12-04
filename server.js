@@ -13,10 +13,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createClient } from '@supabase/supabase-js';
 
-const need = ['SUPABASE_URL', 'SUPABASE_SERVICE_KEY', 'JWT_SECRET', 'ADMIN_EMAIL', 'ADMIN_PASSWORD_HASH'];
+const need = ['SUPABASE_URL', 'SUPABASE_SERVICE_KEY', 'JWT_SECRET', 'ADMIN_USER', 'ADMIN_PASSWORD_HASH'];
 for (const k of need) if (!process.env[k]) { console.error(`Falta la variable ${k} (ver .env.example)`); process.exit(1); }
 
-const { SUPABASE_URL, SUPABASE_SERVICE_KEY, JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD_HASH } = process.env;
+const { SUPABASE_URL, SUPABASE_SERVICE_KEY, JWT_SECRET, ADMIN_USER, ADMIN_PASSWORD_HASH } = process.env;
 const BUCKET = process.env.SUPABASE_BUCKET || 'photos';
 const MAX_MB = Number(process.env.MAX_UPLOAD_MB || 15);
 const PROD = process.env.NODE_ENV === 'production';
@@ -66,10 +66,10 @@ const sameOriginOnly = (req, res, next) => {
 const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 5, standardHeaders: true, message: { error: 'Demasiados intentos. Espera 15 minutos.' } });
 
 app.post('/api/admin/login', sameOriginOnly, loginLimiter, wrap(async (req, res) => {
-  const { email = '', password = '' } = req.body || {};
+  const { user = '', password = '' } = req.body || {};
   const okPass = await bcrypt.compare(String(password), ADMIN_PASSWORD_HASH);
-  const okMail = String(email).toLowerCase() === ADMIN_EMAIL.toLowerCase();
-  if (!okPass || !okMail) return res.status(401).json({ error: 'Correo o contraseña incorrectos' });
+  const okUser = String(user).trim().toLowerCase() === ADMIN_USER.trim().toLowerCase();
+  if (!okPass || !okUser) return res.status(401).json({ error: 'Usuario o contraseña incorrectos' });
   const token = jwt.sign({ role: 'admin' }, JWT_SECRET, { expiresIn: '8h' });
   res.cookie('session', token, { httpOnly: true, secure: PROD, sameSite: 'strict', maxAge: 8 * 3600 * 1000 });
   res.json({ ok: true });
