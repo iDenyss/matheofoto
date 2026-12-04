@@ -125,7 +125,7 @@ addEventListener('keydown', e => { if ($('#lightbox').hidden) return; if (e.key 
 function renderLogin() {
   app.onclick = null;
   app.innerHTML = `<div class="login"><form id="lf"><h2>Acceso familiar</h2><p class="lead" style="margin:0">Solo para administrar el álbum.</p>
-    <label>Correo<input name="email" type="email" autocomplete="username" required></label>
+    <label>Usuario<input name="user" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" required></label>
     <label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
     <button class="btn">Entrar</button><a href="#/">← Volver al álbum</a></form></div>`;
   $('#lf').onsubmit = async e => {
@@ -162,7 +162,7 @@ async function tFotos() {
   main().innerHTML = `<h2>Fotos</h2>
   <div class="panel"><h3>Subir fotografías</h3>
     <label style="max-width:300px;margin:10px 0">Álbum de destino<select id="up-album">${opts('')}</select></label>
-    <div class="drop" id="drop"><b>Arrastra tus fotos aquí</b><br>o toca para elegirlas · JPG, PNG o WEBP · hasta 20 a la vez</div>
+    <div class="drop" id="drop"><b>Toca para elegir tus fotos</b><br>o arrástralas aquí · JPG, PNG o WEBP · hasta 20 a la vez</div>
     <input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
     <div class="prevs" id="prevs"></div><div class="prog" hidden><i></i></div>
     <button class="btn" id="go" hidden>Publicar fotos</button></div>
@@ -247,7 +247,7 @@ async function route() {
   const h = location.hash;
   if (h === '#/admin') return renderAdmin();
   if (h === '#/login') return renderLogin();
-  if (!$('#hero-ready') && (!S.site || app.querySelector('.adm,.login') || !app.children.length)) {
+  if (!S.site || app.querySelector('.adm,.login') || !app.children.length) {
     try {
       [S.site, S.albums, S.photos] = await Promise.all([api('/site'), api('/albums'), api('/photos')]);
       await renderHome();
